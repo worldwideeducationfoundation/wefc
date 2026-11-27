@@ -89,10 +89,9 @@ async function record(d: {
   const v = (k: string) => (m[k] ? m[k] : null);
   await execute(
     `INSERT IGNORE INTO donations
-       (stripe_id, kind, frequency, amount, currency, livemode, email, first_name, last_name, phone, street, city,
-        province, postal_code, anonymous, dedication_type, dedication_name, message, gift_option, gift_items,
+       (stripe_id, kind, frequency, amount, currency, livemode, email, first_name, last_name, phone, country, anonymous, dedication_type, dedication_name, message, gift_option, gift_items,
         subscription_id, paid_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       d.stripeId,
       d.kind,
@@ -104,10 +103,7 @@ async function record(d: {
       v("first_name"),
       v("last_name"),
       v("phone"),
-      v("street"),
-      v("city"),
-      v("province"),
-      v("postal_code"),
+      v("country"),
       m.anonymous === "yes" ? 1 : 0,
       v("dedication_type"),
       v("dedication_name"),

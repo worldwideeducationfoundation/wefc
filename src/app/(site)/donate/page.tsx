@@ -7,6 +7,7 @@ import { faqSchema, graph } from "@/lib/schema";
 import { corePageSeo, getPageCopy } from "@/server/blocks";
 import { getFaqs } from "@/server/content";
 import { getSiteSettings } from "@/server/settings";
+import { responsiveImage } from "@/lib/image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await corePageSeo("donate");
@@ -15,14 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Interac e-Transfer address for gifts outside the online form. */
 const ETRANSFER_EMAIL = "wefcanada1@gmail.com";
-
-const ROADMAP = [
-  [2027, "40", "1,200", "80"],
-  [2028, "100", "3,000", "200"],
-  [2029, "150", "4,500", "300"],
-  [2030, "200", "6,000", "400"],
-  [2031, "300", "9,000", "600"],
-] as const;
 
 export default async function DonatePage() {
   const [copy, s, { faqs, media }] = await Promise.all([getPageCopy("donate"), getSiteSettings(), getFaqs()]);
@@ -83,8 +76,20 @@ export default async function DonatePage() {
             </article>
             <article className="gv-info">
               <h3>By cheque</h3>
-              {/* PLACEHOLDER: cheque payee and mailing address. Never publish bank account numbers here. */}
-              <p className="gv-placeholder">[Placeholder: cheque payee and mailing address to be added by WEFC.]</p>
+              {/* Never publish bank account numbers here. */}
+              <p>
+                Make your cheque payable to <strong>Worldwide Education Fund Canada</strong> and mail it to:
+              </p>
+              <address className="gv-address">
+                Worldwide Education Fund Canada
+                <br />
+                4423 Whitemud Road
+                <br />
+                Edmonton, Alberta T6H 5W7
+              </address>
+              <p className="gv-note">
+                Please include your <strong>email address</strong> so we can send your tax receipt.
+              </p>
             </article>
           </div>
         </div>
@@ -102,20 +107,30 @@ export default async function DonatePage() {
           </p>
           <div className="gv-cards">
             <article className="gv-program">
-              {/* PLACEHOLDER: program photo (a Bright Beginnings classroom), 4:3. */}
-              <div className="gv-photo" role="img" aria-label="Photo placeholder: a Bright Beginnings classroom">
-                Photo: Bright Beginnings center
-              </div>
+              <img
+                className="gv-photo"
+                {...responsiveImage({ src: "/uploads/2026/10/5b6ab00fcc417d5f2806.webp", width: 1024 }, "(max-width: 760px) 100vw, 560px")}
+                alt="Children learning together in a Bright Beginnings early learning center classroom in Chitral"
+                width={1024}
+                height={768}
+                loading="lazy"
+                decoding="async"
+              />
               <div className="gv-program-body">
                 <h3>Bright Beginnings</h3>
                 <p>Montessori early learning centers for ages 3 to 5, each led by a trained local woman.</p>
               </div>
             </article>
             <article className="gv-program">
-              {/* PLACEHOLDER: program photo (a government model school classroom), 4:3. */}
-              <div className="gv-photo" role="img" aria-label="Photo placeholder: a model school classroom">
-                Photo: Model School Learning Center
-              </div>
+              <img
+                className="gv-photo"
+                {...responsiveImage({ src: "/uploads/2026/10/b76ae43d631d954d225c.webp", width: 1024 }, "(max-width: 760px) 100vw, 560px")}
+                alt="A technology-enabled classroom at a government model school learning center in Chitral"
+                width={1024}
+                height={768}
+                loading="lazy"
+                decoding="async"
+              />
               <div className="gv-program-body">
                 <h3>Government Model School Learning Centers</h3>
                 <p>Modern, child-centered classrooms in government primary schools.</p>
@@ -129,43 +144,9 @@ export default async function DonatePage() {
         </div>
       </section>
 
-      {/* Roadmap and how a gift helps */}
-      <section className="gv-section" aria-labelledby="gv-roadmap">
+      {/* The 100% promise */}
+      <section className="gv-section" aria-label="Where your gift goes">
         <div className="gv-cx">
-          <h2 id="gv-roadmap" className="gv-title">
-            Growth roadmap, 2027 to 2031
-          </h2>
-          <div className="gv-table" tabIndex={0} role="region" aria-labelledby="gv-roadmap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Year</th>
-                  <th scope="col">Centers</th>
-                  <th scope="col">Students</th>
-                  <th scope="col">Trained teachers</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROADMAP.map(([year, centers, students, teachers]) => (
-                  <tr key={year}>
-                    <th scope="row">{year}</th>
-                    <td>{centers}</td>
-                    <td>{students}</td>
-                    <td>{teachers}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="gv-title gv-title-gap">How your gift helps</h2>
-          <ul className="gv-helps">
-            <li>Establish new early learning centers in underserved villages</li>
-            <li>Train women educators and center leaders</li>
-            <li>Provide Montessori materials, technology and furniture</li>
-            <li>Support student scholarships</li>
-            <li>Strengthen teacher mentoring and quality assurance</li>
-          </ul>
           <p className="gv-promise">
             <strong>100% of all dollars raised go toward implementation, operation, and maintenance of WEF’s projects and programs.</strong> All
             administrative expenses are paid by the Friends of the Fund.

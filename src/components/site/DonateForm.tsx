@@ -9,12 +9,9 @@ import {
   type GiftOption,
   type GiftSelection,
   PARTS,
-  POSTAL_CODE,
   PRESETS,
-  PROVINCES,
   STUDENTS_PER_CENTER,
   cad,
-  formatPostalCode,
   priceGift,
 } from "@/lib/giving";
 
@@ -33,16 +30,13 @@ function parseMoney(text: string): number | null {
   return Number(t);
 }
 
-const DONOR_FIELDS = ["firstName", "lastName", "email", "street", "city", "province", "postalCode", "dedicationName"] as const;
+const DONOR_FIELDS = ["firstName", "lastName", "email", "country", "dedicationName"] as const;
 type DonorField = (typeof DONOR_FIELDS)[number];
 const DONOR_MESSAGES: Record<DonorField, string> = {
   firstName: "Enter your first name.",
   lastName: "Enter your last name.",
   email: "Enter an email address like name@example.com.",
-  street: "Enter your street address.",
-  city: "Enter your city.",
-  province: "Choose your province or territory.",
-  postalCode: "Enter a Canadian postal code like A1A 1A1.",
+  country: "Enter your country.",
   dedicationName: "Enter the name of the person this gift is for.",
 };
 
@@ -75,10 +69,7 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
     lastName: "",
     email: "",
     phone: "",
-    street: "",
-    city: "",
-    province: "",
-    postalCode: "",
+    country: "Canada",
     anonymous: false,
     dedicate: false,
     dedicationType: "honour" as "honour" | "memory",
@@ -137,7 +128,6 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
     const v = String(d[field]).trim();
     let ok = v !== "";
     if (field === "email") ok = EMAIL.test(v);
-    if (field === "postalCode") ok = POSTAL_CODE.test(v);
     if (field === "dedicationName") ok = !d.dedicate || v !== "";
     return ok ? "" : DONOR_MESSAGES[field];
   }
@@ -154,12 +144,7 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
   }
 
   function blurDonor(field: DonorField) {
-    let next = donor;
-    if (field === "postalCode" && donor.postalCode.trim()) {
-      next = { ...donor, postalCode: formatPostalCode(donor.postalCode) };
-      setDonor(next);
-    }
-    if (String(next[field]).trim() !== "") setError(field, donorError(field, next));
+    if (String(donor[field]).trim() !== "") setError(field, donorError(field));
   }
 
   /* ---------------- submit ---------------- */
@@ -221,7 +206,7 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
     ) : null;
 
   const textField = (field: DonorField | "phone", label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, required = true) => (
-    <div className={`gv-field${field === "street" ? " gv-full" : ""}`}>
+    <div className="gv-field">
       <label htmlFor={`d-${field}`}>
         {label} {required ? <span className="gv-req" aria-hidden="true">*</span> : <span className="gv-muted">(optional)</span>}
       </label>
@@ -447,7 +432,7 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
           <legend className="gv-step-title">
             <span className="gv-badge" aria-hidden="true">3</span> About you
           </legend>
-          <p className="gv-step-help">We need your mailing address to issue your official tax receipt.</p>
+          <p className="gv-step-help">We use these details to send your official tax receipt.</p>
           <div className="gv-grid">
             {textField("firstName", "First name", { autoComplete: "given-name" })}
             {textField("lastName", "Last name", { autoComplete: "family-name" })}
@@ -473,40 +458,7 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
               {fieldError("email")}
             </div>
             {textField("phone", "Phone", { type: "tel", autoComplete: "tel" }, false)}
-            {textField("street", "Street address", { autoComplete: "street-address" })}
-            {textField("city", "City", { autoComplete: "address-level2" })}
-            <div className="gv-field">
-              <label htmlFor="d-province">
-                Province or territory <span className="gv-req" aria-hidden="true">*</span>
-              </label>
-              <select
-                id="d-province"
-                data-field="province"
-                autoComplete="address-level1"
-                value={donor.province}
-                onChange={(e) => updateDonor("province", e.target.value)}
-                onBlur={() => blurDonor("province")}
-                aria-invalid={invalid("province")}
-                aria-required
-                aria-describedby={describedBy("province")}
-              >
-                <option value="">Choose…</option>
-                {PROVINCES.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-              {fieldError("province")}
-            </div>
-            {textField("postalCode", "Postal code", { autoComplete: "postal-code", maxLength: 7, placeholder: "A1A 1A1" })}
-            <div className="gv-field">
-              <label htmlFor="d-country">Country</label>
-              <input id="d-country" value="Canada" readOnly aria-describedby="d-country-help" />
-              <p className="gv-hint" id="d-country-help">
-                Canadian tax receipts need a Canadian address.
-              </p>
-            </div>
+            {textField("country", "Country", { autoComplete: "country-name" })}
           </div>
 
           <label className="gv-check">

@@ -115,39 +115,14 @@ export function cad(n: number): string {
 /* Donor details                                                      */
 /* ------------------------------------------------------------------ */
 
-export const PROVINCES = [
-  ["AB", "Alberta"],
-  ["BC", "British Columbia"],
-  ["MB", "Manitoba"],
-  ["NB", "New Brunswick"],
-  ["NL", "Newfoundland and Labrador"],
-  ["NS", "Nova Scotia"],
-  ["NT", "Northwest Territories"],
-  ["NU", "Nunavut"],
-  ["ON", "Ontario"],
-  ["PE", "Prince Edward Island"],
-  ["QC", "Quebec"],
-  ["SK", "Saskatchewan"],
-  ["YT", "Yukon"],
-] as const;
-
-export const POSTAL_CODE = /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?\d[ABCEGHJ-NPRSTV-Z]\d$/i;
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/** A1A1A1 or a1a 1a1 → A1A 1A1. */
-export function formatPostalCode(v: string): string {
-  return v.toUpperCase().replace(/\s+/g, "").replace(/^(\w{3})(\w{3})$/, "$1 $2");
-}
 
 export type DonorInput = {
   firstName: string;
   lastName: string;
   email: string;
   phone: string;
-  street: string;
-  city: string;
-  province: string;
-  postalCode: string;
+  country: string;
   anonymous: boolean;
   dedicationType: "" | "honour" | "memory";
   dedicationName: string;

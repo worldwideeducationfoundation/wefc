@@ -1,5 +1,5 @@
 import { absoluteUrl } from "@/lib/site-url";
-import { EMAIL, type GiftSelection, PARTS, POSTAL_CODE, PROVINCES, formatPostalCode, priceGift } from "@/lib/giving";
+import { EMAIL, type GiftSelection, PARTS, priceGift } from "@/lib/giving";
 import { stripe } from "@/server/stripe";
 
 /**
@@ -61,6 +61,8 @@ export async function POST(request: Request) {
         },
       })),
       customer_email: donor.email,
+      // Charge in CAD only: Canadian tax receipts must state the amount in Canadian dollars.
+      adaptive_pricing: { enabled: false },
       metadata,
       ...(monthly
         ? { subscription_data: { metadata, description: "Monthly gift to Worldwide Education Fund Canada" } }
@@ -90,10 +92,7 @@ function checkDonor(d: Record<string, unknown>) {
     last_name: text(d.lastName, 100),
     email: text(d.email, 200),
     phone: text(d.phone, 40),
-    street: text(d.street, 200),
-    city: text(d.city, 100),
-    province: text(d.province, 2).toUpperCase(),
-    postal_code: formatPostalCode(text(d.postalCode, 7)),
+    country: text(d.country, 100),
     anonymous: d.anonymous === true ? "yes" : "no",
     dedication_type: dedicationType,
     dedication_name: dedicationType ? text(d.dedicationName, 200) : "",
@@ -104,10 +103,7 @@ function checkDonor(d: Record<string, unknown>) {
   if (!donor.first_name) errors.push("First name is required.");
   if (!donor.last_name) errors.push("Last name is required.");
   if (!EMAIL.test(donor.email)) errors.push("A valid email is required.");
-  if (!donor.street) errors.push("Street address is required.");
-  if (!donor.city) errors.push("City is required.");
-  if (!PROVINCES.some(([code]) => code === donor.province)) errors.push("Choose a province or territory.");
-  if (!POSTAL_CODE.test(donor.postal_code)) errors.push("Enter a postal code like A1A 1A1.");
+  if (!donor.country) errors.push("Country is required.");
   if (donor.dedication_type && !donor.dedication_name) errors.push("Enter the name for the dedication.");
   return { donor, errors };
 }
