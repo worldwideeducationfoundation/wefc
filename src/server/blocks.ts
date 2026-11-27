@@ -254,7 +254,9 @@ export const CORE_PAGES = {
         { group: "Donation band" },
       ),
       donate_badge_secure: t("Second badge", "Secure online giving", { group: "Donation band" }),
-      donate_note: t("Line under the form", "Prefer to give by cheque? See", { group: "Donation band" }),
+      donate_ways_title: t("Above the ways to give", "Choose how to give", { group: "Donation band" }),
+      donate_ways_button: t("Button", "Give now", { group: "Donation band" }),
+      donate_note: t("Line under the button", "Prefer e-Transfer or cheque? See", { group: "Donation band" }),
       donate_note_link: t("Its link", "Ways to Give", { group: "Donation band" }),
       centers_eyebrow: t("Small heading", "Transparency you can see", { group: "Learning centers map" }),
       centers_title: t("Heading", "See where your support goes", { group: "Learning centers map" }),
@@ -458,73 +460,28 @@ export const CORE_PAGES = {
     label: "Ways to Give",
     path: "/donate",
     canDisable: false,
-    description: "The donation form, progress bar and supporter wall come from Donorbox (campaign under Settings). The questions are under Donation FAQs.",
+    description:
+      "The donation page. Gifts are paid by card through Stripe; prices and choices are set in the code (src/lib/giving.ts). The questions are under Donation FAQs.",
     seo: {
       title: "Donate to Educate Children in Chitral, Pakistan",
       description:
-        "Sponsor a child's education in Pakistan: about $12 gives a child in Chitral a decade of early learning. Registered Canadian charity 709257208, every gift receipted.",
+        "Sponsor an early learning center in Chitral, fund part of one, or give any amount. About $12 gives a child a decade of learning. Registered Canadian charity 709257208.",
     },
     blocks: {
-      hero_eyebrow: t("Small heading", "Support our work", { group: "Opening" }),
-      hero_title: t("Heading", "Give a child a place to start", { group: "Opening", help: EMPH }),
-      hero_text: ta(
+      eyebrow: t("Small heading", "Bright Beginnings · Chitral, Pakistan", { group: "Opening" }),
+      headline: t("Heading", "Give a child in Chitral a bright beginning", { group: "Opening", help: EMPH }),
+      lede: ta(
         "Introduction",
-        "Worldwide Education Fund Canada works in the mountain communities of Chitral, Pakistan, and across Central Asia — places where a child's nearest classroom can be hours away, and where a teacher may never have had formal training. Your gift funds the learning centers, the training, and the scholarships that change that.",
+        "Women educators trained in Montessori teaching own and run early learning centers in their villages, earning a livelihood while giving children ages 3 to 5 a strong start to school.",
         { group: "Opening" },
       ),
-      hero_charity: ta(
-        "Charity line",
-        "Worldwide Education Fund Canada is a registered Canadian charity, registration number {charity}. Donations are processed securely through Donorbox, or you can give by cheque.",
-        { group: "Opening", help: "{charity} becomes the registration number from Settings." },
-      ),
-      where_title: t("Heading", "Where your gift goes", { group: "Where your gift goes" }),
-      where_text: ta(
-        "Text",
-        "Every donation supports one of three programs. Each one is documented on this site, with the centers, partners and students it has reached.",
-        { group: "Where your gift goes" },
-      ),
-      ...Object.fromEntries(
-        (
-          [
-            [
-              "Early childhood learning centers",
-              "Bright Beginnings centers give children in Upper and Lower Chitral their first classroom — women-led, community-run, and built where no pre-primary education existed before.",
-              "About Bright Beginnings",
-              "/projects/bright-beginnings-eclc",
-            ],
-            [
-              "Scholarships",
-              "Graduate and diploma places in Pakistan and Canada for students from Chitral who would otherwise stop studying.",
-              "About scholarships",
-              "/topics/scholarships",
-            ],
-            [
-              "Learning spaces and technology",
-              "Refurbished classrooms, English language labs and technology-enabled learning in government primary schools across the Chitral valley.",
-              "About learning spaces",
-              "/topics/learning-spaces",
-            ],
-          ] as const
-        ).flatMap(([title, text, link, href], i) => {
-          const group = "Where your gift goes";
-          const n = i + 1;
-          return [
-            [`where_${n}_title`, t(`${n} · Title`, title, { group })],
-            [`where_${n}_text`, ta(`${n} · Text`, text, { group })],
-            [`where_${n}_link`, t(`${n} · Link text`, link, { group })],
-            [`where_${n}_href`, t(`${n} · Link`, href, { group })],
-          ];
-        }),
-      ),
+      stat_1_value: t("1 · Figure", "100", { group: "Figures" }),
+      stat_1_label: t("1 · Label", "centers set up", { group: "Figures" }),
+      stat_2_value: t("2 · Figure", "3,000", { group: "Figures" }),
+      stat_2_label: t("2 · Label", "children ages 3 to 5 served", { group: "Figures" }),
+      stat_3_value: t("3 · Figure", "200", { group: "Figures" }),
+      stat_3_label: t("3 · Label", "women educators trained", { group: "Figures" }),
       faq_title: t("Heading", "Before you give", { group: "Questions", help: "The questions are under Donation FAQs." }),
-      close_text: ta(
-        "Closing line",
-        "Talent is universal. Opportunity is not. Every child deserves the chance to learn, grow and thrive — regardless of financial means, caste, religion or gender.",
-        { group: "Questions" },
-      ),
-      close_button: t("Closing button", "Donate now", { group: "Questions" }),
-      donors_title: t("Heading", "Our supporters", { group: "Supporters" }),
-      donors_text: t("Text", "Everyone who has given through Donorbox so far — thank you.", { group: "Supporters" }),
     },
   },
 

@@ -106,7 +106,6 @@ export type SiteSettings = {
   addressLine: string;
   contactTopics: string[];
   donateUrl: string;
-  donorboxCampaign: string;
   socials: { key: string; label: string; href: string }[];
   trustpilot: string;
 };

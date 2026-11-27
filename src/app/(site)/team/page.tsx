@@ -51,7 +51,7 @@ export default async function TeamPage() {
             <p>{t("cta_text")}</p>
           </div>
           <div className="tm-cta-actions">
-            <a className="tm-btn-solid" href={settings.donateUrl} rel="noopener" target="_blank">
+            <a className="tm-btn-solid" href={settings.donateUrl}>
               {t("cta_primary_label")}
             </a>
             <Link className="tm-btn-line" href={secondary}>

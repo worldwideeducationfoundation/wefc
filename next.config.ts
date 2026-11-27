@@ -41,7 +41,6 @@ const legacyRedirects = [
 /**
  * The content security policy: the site's own scripts, styles, fonts and
  * images, plus exactly the third parties the pages use —
- *   donorbox.org             the donation form, progress bar and donor wall (iframes)
  *   server.arcgisonline.com,
  *   *.tile.openstreetmap.org the learning-centers map tiles
  *   YouTube                  videos placed in posts or built pages
@@ -51,16 +50,16 @@ const legacyRedirects = [
  */
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://donorbox.org",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://i.ytimg.com https://server.arcgisonline.com https://*.tile.openstreetmap.org",
   "font-src 'self' data:",
-  "connect-src 'self' https://donorbox.org",
-  "frame-src 'self' https://donorbox.org https://www.youtube-nocookie.com https://www.youtube.com",
+  "connect-src 'self'",
+  "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com",
   "media-src 'self' https:",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://donorbox.org",
+  "form-action 'self'",
   "frame-ancestors 'self'",
   "upgrade-insecure-requests",
 ].join("; ");
@@ -69,8 +68,8 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  // payment=(self "https://donorbox.org"): the embedded form may use Apple Pay / Google Pay.
-  { key: "Permissions-Policy", value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://donorbox.org"), usb=()' },
+  // Card payments happen on Stripe's own checkout page, so no page here needs the Payment API.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   ...(process.env.NODE_ENV === "production"
     ? [
         { key: "Content-Security-Policy", value: CSP },

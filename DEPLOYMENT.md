@@ -37,6 +37,9 @@ GitHub (code)  ──push──►  Hostinger Node.js app  ──►  MySQL data
    | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | from step 1 |
    | `UPLOAD_DIR` | a folder **outside** the app, e.g. `/home/u123456789/wefc-uploads` |
    | `ADMIN_SETUP_KEY` | any long random phrase |
+   | `STRIPE_SECRET_KEY` | Stripe Dashboard → Developers → API keys (`sk_test_…` while testing, `sk_live_…` when live). Without it the donate form says online giving is not set up |
+   | `STRIPE_PUBLISHABLE_KEY` | the matching `pk_…` key (not used by hosted Checkout yet; keep it with the secret key) |
+   | `STRIPE_WEBHOOK_SECRET` | from Stripe Dashboard → Developers → Webhooks: add an endpoint `https://wefcanada.org/api/donate/webhook` for `checkout.session.completed` and `invoice.paid`, then copy its signing secret (`whsec_…`). Each confirmed gift is then saved in the `donations` table for tax receipts |
    | `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` — keeps admin forms working across redeploys |
 
    `UPLOAD_DIR` matters: if images were stored inside the app's folder, a
@@ -67,8 +70,7 @@ GitHub (code)  ──push──►  Hostinger Node.js app  ──►  MySQL data
    `public_html/.htaccess` must hold only Hostinger's `Passenger…` and
    `SetEnv` lines (plus `Options -Indexes`). The app sets its own security
    headers and redirects; any `Header always set` line there overrides them —
-   the old static site's file did exactly that, blocking YouTube embeds and
-   Apple Pay / Google Pay in the Donorbox form.
+   the old static site's file did exactly that, blocking YouTube embeds.
 
 ## Where the content came from
 

@@ -64,7 +64,7 @@ export default async function CentersPage() {
             <h2>{t("cta_heading")}</h2>
             <p>{t("cta_text")}</p>
           </div>
-          <a className="centers-cta-btn" href={settings.donateUrl} rel="noopener" target="_blank">
+          <a className="centers-cta-btn" href={settings.donateUrl}>
             <Heart />
             {t("cta_button")}
           </a>

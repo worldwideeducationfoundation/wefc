@@ -195,7 +195,7 @@ export default async function MissionPage() {
                   {t("money_map")}
                   <ArrowRight />
                 </Link>
-                <a className="btn-line" href={settings.donateUrl} rel="noopener" target="_blank">
+                <a className="btn-line" href={settings.donateUrl}>
                   <Heart />
                   {t("money_donate")}
                 </a>

@@ -82,7 +82,7 @@ export function Header({ nav, siteName, donateUrl, donateLabel }: { nav: NavLink
               ),
             )}
           </ul>
-          <a className="wef-btn wef-btn-donate" href={donateUrl} rel="noopener" target="_blank">
+          <a className="wef-btn wef-btn-donate" href={donateUrl}>
             {donateLabel}
           </a>
         </nav>

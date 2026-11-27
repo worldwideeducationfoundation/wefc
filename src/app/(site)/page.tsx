@@ -3,7 +3,7 @@ import Link from "next/link";
 import { responsiveImage } from "@/lib/image";
 import { Fragment, type ReactNode } from "react";
 import { CentersMap } from "@/components/site/CentersMap";
-import { DonorboxScript } from "@/components/site/DonorboxScript";
+import { CENTER_PRICE, PARTS, cad } from "@/lib/giving";
 import { Bold, Emph } from "@/components/site/Emph";
 import { HeroCarousel } from "@/components/site/HeroCarousel";
 import { ArrowRight, Check, Dot, External, Eye, Heart, HeartLine, Lock, Shield, VALUE_ICONS } from "@/components/site/Icons";
@@ -119,7 +119,7 @@ export default async function HomePage() {
             </div>
           )}
           <div className="feature-cta reveal">
-            <a className="btn btn-donate" href={donate} target="_blank" rel="noopener">
+            <a className="btn btn-donate" href={donate}>
               {t("brochure_donate")}
               <External />
             </a>
@@ -304,19 +304,26 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="donate-form reveal">
-            <DonorboxScript />
-            <iframe
-              src={`https://donorbox.org/embed/${settings.donorboxCampaign}?default_interval=o`}
-              name="donorbox"
-              scrolling="no"
-              height="900px"
-              width="100%"
-              style={{ maxWidth: 500, minWidth: 250, border: 0 }}
-              allow="payment"
-              title="Donation form"
-              // Far down the page: the form pulls in ~30 MB of payment scripts, so only once scrolled near.
-              loading="lazy"
-            />
+            <p className="donate-ways-title">{t("donate_ways_title")}</p>
+            <ul className="donate-ways">
+              {(
+                [
+                  ["Sponsor a center", cad(CENTER_PRICE)],
+                  ["Fund part of a center", `From ${cad(Math.min(...PARTS.map((p) => p.price)))}`],
+                  ["Give any amount", "One-time or monthly"],
+                ] as const
+              ).map(([name, price]) => (
+                <li key={name}>
+                  <Link href="/donate#give">
+                    <span className="n">{name}</span>
+                    <span className="p">{price}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link className="btn btn-donate on-dark donate-ways-cta" href="/donate#give">
+              {t("donate_ways_button")}
+            </Link>
             <p className="give-charity" style={{ margin: "16px 0 0", fontSize: ".88rem", opacity: 0.72 }}>
               A registered Canadian charity, registration #{settings.charityNumber}. {t("donate_note")} <Link href="/donate">{t("donate_note_link")}</Link>.
             </p>
@@ -372,7 +379,7 @@ export default async function HomePage() {
           </h1>
           <p className="hero-lead">{t("intro_text")}</p>
           <div className="hero-cta">
-            <a className="btn btn-donate" href={donate} rel="noopener" target="_blank">
+            <a className="btn btn-donate" href={donate}>
               {t("intro_donate")}
               <Heart />
             </a>

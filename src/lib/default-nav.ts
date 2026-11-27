@@ -50,7 +50,7 @@ export const footerNav: FooterGroup[] = [
   {
     heading: "Get Involved",
     links: [
-      { label: "Donate", href: "https://donorbox.org/bright-beginnings-early-childhood-learning-centers-eclcs" },
+      { label: "Donate", href: "/donate" },
       { label: "Ways to Give", href: "/donate" },
       { label: "Contact Us", href: "/contact" },
       { label: "Active Projects", href: "/projects" },
