@@ -565,10 +565,6 @@ export function DonateForm({ contactEmail }: { contactEmail: string }) {
             </svg>
             Secure payment powered by Stripe
           </p>
-          <p className="gv-fine">
-            Worldwide Education Fund Canada is a registered Canadian charity, #709257208 RR 0001. Official donation receipts for income tax
-            purposes will be issued for eligible gifts. No goods or services are provided in exchange for this contribution.
-          </p>
         </div>
       </aside>
     </form>
