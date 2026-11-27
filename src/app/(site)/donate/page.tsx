@@ -137,20 +137,6 @@ export default async function DonatePage() {
               </div>
             </article>
           </div>
-          <p className="gv-need">
-            <strong>Chitral has over 52,000 children aged 3 to 5</strong>, and many have no access to quality early learning. A further 3,000
-            children start in April 2027.
-          </p>
-        </div>
-      </section>
-
-      {/* The 100% promise */}
-      <section className="gv-section" aria-label="Where your gift goes">
-        <div className="gv-cx">
-          <p className="gv-promise">
-            <strong>100% of all dollars raised go toward implementation, operation, and maintenance of WEF’s projects and programs.</strong> All
-            administrative expenses are paid by the Friends of the Fund.
-          </p>
         </div>
       </section>
 
