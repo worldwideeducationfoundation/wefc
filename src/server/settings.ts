@@ -61,10 +61,10 @@ export const SETTING_FIELDS = [
     help: "The campaign's name in its Donorbox address. Drives the donation form, progress bar and supporter wall.",
   },
   { key: "social_x", label: "X (Twitter)", group: "Social media", type: "url", default: "https://x.com/WEFglobaledu" },
-  { key: "social_facebook", label: "Facebook", group: "Social media", type: "url", default: "https://www.facebook.com/WorldwideEducationFoundationWEF" },
-  { key: "social_instagram", label: "Instagram", group: "Social media", type: "url", default: "https://www.instagram.com/worldwideeducationfoundation/" },
-  { key: "social_linkedin", label: "LinkedIn", group: "Social media", type: "url", default: "https://linkedin.com/company/worldwide-education-foundation" },
-  { key: "social_youtube", label: "YouTube", group: "Social media", type: "url", default: "https://www.youtube.com/@wefdallasorg" },
+  { key: "social_facebook", label: "Facebook", group: "Social media", type: "url", default: "https://www.facebook.com/WEFCanada.org/" },
+  { key: "social_instagram", label: "Instagram", group: "Social media", type: "url", default: "https://www.instagram.com/wef_canada/" },
+  { key: "social_linkedin", label: "LinkedIn", group: "Social media", type: "url", default: "https://www.linkedin.com/company/wefc-canada/" },
+  { key: "social_youtube", label: "YouTube", group: "Social media", type: "url", default: "https://www.youtube.com/@wef_canada/" },
   { key: "social_trustpilot", label: "Trustpilot", group: "Social media", type: "url", default: "https://www.trustpilot.com/review/wefdallas.org" },
 ] as const satisfies readonly {
   key: string;
